@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Habit Website</title>
+  <link rel="stylesheet" href="assets/css/signup.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="logo">Habit Tracker</div>
+  <nav class="nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="login.html" class="nav-link">Login</a>
+    <a href="signup.html" class="nav-btn">Sign Up</a>
+  </nav>
+</header>
+
+<main class="hero">
+ <form action="signup.php" method="POST" class="card">
+
+    <h1>Create Account</h1>
+    <p class="sub">Join the Habit Website and start building better routines.</p>
+
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input class="input" id="name" name="name" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input class="input" id="email" name="email" type="email" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input class="input" id="password" name="password" type="password" required minlength="6">
+    </div>
+
+    <div class="row">
+      <button class="btn" type="submit">Sign Up</button>
+      <a class="link-btn" href="login.html">I have an account</a>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-section footer-about">
+      <h2>🧭 About Habit Website</h2>
+      <p>
+        Habit Website helps you build and maintain positive daily routines with consistency,
+        reminders, and progress tracking—keeping you motivated and accountable.
+      </p>
+    </div>
+    <div class="footer-section links">
+      <h2>🔗 Quick Links</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact">
+      <h2>📩 Contact Us</h2>
+      <p><i class="fa-solid fa-envelope"></i> support@habitapp.com</p>
+      <p><i class="fa-solid fa-phone"></i> +964 750 123 4567</p>
+      <p><i class="fa-solid fa-location-dot"></i> Erbil, Kurdistan</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Habit Website | All Rights Reserved</p></div>
+</footer>
+
+</body>
+</html>

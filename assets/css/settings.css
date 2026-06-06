@@ -1,0 +1,59 @@
+/* Settings page styles (extends dashboard.css) */
+
+.settings-wrap{max-width:820px;margin:10px auto 40px;display:grid;gap:16px}
+
+/* Cards / Sections */
+.card.section{border:1px solid #e8eef0;border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.card.section .pad{padding:16px}
+
+/* Titles */
+.sec-title{margin:0 0 10px;color:#4b1463;font-weight:700}
+.sec-title.danger{color:#9b1641}
+
+/* Form bits */
+.label{font-weight:600;color:#4b1463;margin:6px 0 4px;display:block}
+.input{width:100%;padding:10px 12px;border:1px solid #dde5ea;border-radius:10px;background:#fff}
+.row{display:flex;gap:10px;align-items:center}
+.stack{display:grid;gap:10px}
+.form-row{display:flex;gap:10px;align-items:center}
+
+/* Buttons */
+.btn{background:#6f1d8f;color:#fff;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(.95)}
+.btn.danger{background:#b42330}
+
+/* Notices */
+.notice{padding:12px 15px;border-radius:8px;font-size:.95rem;margin:0 0 12px}
+.notice.success{background:#d6ffe0;color:#135c2e;border:1px solid #8be4a8}
+.notice.error{background:#ffe6e6;color:#8b1a1a;border:1px solid #ff8a8a}
+.notice.warn{background:#fff5f5;color:#7b1026;border:1px solid #ffc6cc}
+
+/* Forgot-password link box */
+.copy-wrap{margin-top:12px}
+.copy-field{
+  width:100%;
+  padding:10px 12px;
+  border:1px dashed #cdb7ea;
+  border-radius:8px;
+  background:#fbf8ff;
+  font-size:.95rem;
+  color:#4b1463;
+}
+
+/* Radios */
+.radio-group{display:flex;gap:16px;align-items:center}
+.radio{display:flex;gap:6px;align-items:center}
+
+/* THEME: Light vs Dark (simple) */
+.theme-light .main{background:#f6f7fb;color:#222}
+.theme-dark .main{background:#0f0d14;color:#e7e5ee}
+.theme-dark .card.section{background:#171320;border-color:#2a2039;box-shadow:none}
+.theme-dark .sec-title{color:#e4d7ff}
+.theme-dark .label{color:#d9c6ff}
+.theme-dark .input{background:#1f1a2a;border-color:#3a2e4f;color:#e7e5ee}
+.theme-dark .copy-field{background:#241c33;border-color:#453463;color:#e7e5ee}
+.theme-dark .notice.success{background:#143222;color:#b7f4cb;border-color:#2e6a4b}
+.theme-dark .notice.error{background:#3a1e25;color:#ffd6d6;border-color:#7a2c3a}
+.theme-dark .notice.warn{background:#3a2222;border-color:#7d3d46;color:#ffd8d8}
+.theme-dark .btn{background:#8c5bd1}
+.theme-dark .btn.danger{background:#cf4653}

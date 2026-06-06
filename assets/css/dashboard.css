@@ -1,0 +1,274 @@
+/* ====== Layout base ====== */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#222;background:#f6f7fb}
+
+/* Sidebar */
+.sidebar{
+  position:fixed; inset:0 auto 0 0; width:230px; background:#2c0a3a; color:#fff;
+  display:flex; flex-direction:column; gap:14px; padding:18px 14px; box-shadow:2px 0 18px rgba(0,0,0,.12)
+}
+
+/* Active link highlight in sidebar */
+.menu a.active{
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.36);
+}
+
+.brand{font-weight:700; letter-spacing:.3px; font-size:1.1rem}
+.profile{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.07); padding:10px; border-radius:12px}
+.profile .avatar{
+  width:44px;height:44px;border-radius:50%;background:#fff url('../../images/profile.png') center/cover no-repeat;
+  border:2px solid rgba(255,255,255,.35)
+}
+.menu a{
+  display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none;
+  padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.18)
+}
+.menu a:hover{ background:rgba(255,255,255,.1) }
+
+/* Main */
+.main{ margin-left:230px; min-height:100vh; padding:20px }
+.header{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px}
+.header h2{margin:0; color:#4b1463}
+.btn{background:#6f1d8f; color:#fff; border:none; padding:10px 16px; border-radius:999px; cursor:pointer; font-weight:600}
+
+/* Cards */
+.grid{display:grid; gap:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.card{background:#fff; border:1px solid #e8eef0; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,.06); overflow:hidden}
+.card .pad{padding:16px}
+
+.calbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.input, .input[type=date]{width:100%; max-width:220px; padding:10px 12px; border:1px solid #dde5ea; border-radius:10px}
+
+/* Habit cards with images */
+.hero{
+  height:250px;
+  background:#ffffff;
+  background-repeat:no-repeat;
+  background-size:contain;       /* show full top part of image */
+  background-position:center top; /* center image horizontally */
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;        /* center the text inside */
+  padding:10px 12px;
+  color:#43115b;
+  font-weight:700;
+}
+
+.hero.good{ background-image:url('../../images/good.png') }
+.hero.bad { background-image:url('../../images/bad.png')  }
+
+.form-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.form-row .input{flex:1}
+.badge{padding:4px 10px; border-radius:999px; font-size:.8rem; border:1px solid #e9ddff}
+.badge.good{background:#eaf8f2; color:#0d7a5a; border-color:#bfead7}
+.badge.bad {background:#fff2f4; color:#9b1641; border-color:#ffd4de}
+
+/* Lists */
+.section-title{margin:10px 0 6px; color:#4b1463}
+.empty{padding:12px; background:#fafafb; border:1px dashed #e3e7ec; border-radius:10px; color:#667}
+ul.nice{margin:8px 0 0; padding:0 0 0 18px}
+/*we add success messages on the same page*/
+.notice {
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: .95rem;
+}
+
+.notice.success {
+  background: #d6ffe0;
+  color: #135c2e;
+  border: 1px solid #8be4a8;
+}
+
+.notice.error {
+  background: #ffe6e6;
+  color: #8b1a1a;
+  border: 1px solid #ff8a8a;
+}
+
+
+/* Responsive */
+@media (max-width: 600px){
+  .hero{
+    height:180px;          /* smaller image for phones */
+    background-size:contain;
+    background-position:center top;
+  }
+}
+
+/* ==== User Dashboard (basic shell) ==== */
+.habits-wrap{max-width:980px;margin:20px auto;display:grid;gap:16px}
+.card.section{padding:16px;border-radius:16px;background:#fff;border:1px solid #ece7f6;box-shadow:0 4px 18px rgba(107,26,161,.07)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.label{font-weight:700;color:#4b1463}
+.date-input{padding:10px 12px;border:1px solid #dcd3ef;border-radius:10px}
+.btn{background:#6b1aa1;color:#fff;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(0.95)}
+.notice{padding:12px 15px;border-radius:8px;font-size:.95rem;margin-bottom:10px}
+.notice.success{background:#e6fff2;color:#135c2e;border:1px solid #8be4a8}
+.notice.error{background:#ffe6f1;color:#8b1a1a;border:1px solid #ff8ab4}
+
+/* ==== Top row (calendar + picture) ==== */
+.top-row{
+  display:grid; grid-template-columns: 600px 1fr;
+  gap:16px; align-items:start; margin-bottom:16px;
+}
+@media (max-width: 980px){ .top-row{ grid-template-columns:1fr; } }
+
+/* already-compact calendar kept */
+.calendar{ background:#fff; border:1px solid #e8eef0; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,.05); overflow:hidden; max-width:600px; }
+.cal-head{ display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#f4ecff; border-bottom:1px solid #eee; }
+.cal-head .title{ font-weight:700; color:#4b1463; font-size:1rem; }
+.cal-head .nav a{ text-decoration:none; background:#6b1aa1; color:#fff; padding:6px 12px; border-radius:999px; font-size:.85rem; }
+.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; padding:10px; }
+.calendar .dow{ font-weight:600; text-align:center; color:#6b1aa1; font-size:.8rem; }
+.calendar .cell{ height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:.9rem; }
+.calendar .cell a{ width:100%; height:100%; text-decoration:none; color:#4b1463; display:flex; align-items:center; justify-content:center; border-radius:8px; position:relative; }
+.calendar .cell a:hover{ background:#efe9f9; }
+.calendar .cell.selected{ background:#d9c8f0; font-weight:700; }
+.calendar .cell .today{ outline:2px solid #6b1aa1; border-radius:6px; padding:1px 4px; }
+/* highlight days with data */
+.calendar .cell.has-data a::after{ content:""; position:absolute; bottom:4px; width:6px; height:6px; border-radius:50%; background:#6b1aa1; }
+
+/* side image card */
+.side-figure{
+  background:#fff; border:1px solid #e8eef0; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,.05);
+  overflow:hidden;
+}
+.side-figure img{ display:block; width:100%; height:auto; }
+.side-figure .cap{ padding:10px 12px; color:#4b1463; font-weight:600; }
+
+/* lists row (good/bad) */
+.lists-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width: 800px){ .lists-row{ grid-template-columns:1fr; } }
+
+/* small buttons (white text, no underline) */
+.btn-sm,
+.btn-sm:link, .btn-sm:visited{
+  background:#6b1aa1; color:#fff; text-decoration:none; border:none;
+  padding:8px 12px; border-radius:10px; font-weight:600; display:inline-block;
+}
+.btn-sm.danger{ background:#b93b5d; color:#fff; }
+.btn-sm.muted{ background:#b694db; color:#ffffff; }
+.btn-sm:hover{ filter:brightness(.95); }
+
+/* inline edit form in list */
+.inline-edit{ display:flex; gap:8px; align-items:center; margin-top:6px; }
+.inline-edit .input{ flex:1; padding:8px 10px; border:1px solid #d9d9ea; border-radius:8px; }
+.edit-footer{ margin-top:16px; }
+
+/* ========= All Habits — Clean Layout ========= */
+.page-wrap{display:grid;gap:18px}
+
+/* Top row: calendar + image */
+/* top row now only 1 column */
+.top-grid{
+  display:grid;
+  grid-template-columns: 1fr;  /* was: 520px 1fr */
+  gap:18px;
+  align-items:start;
+}
+
+/* calendar card can grow full width */
+.card-flat.calendar-wrap{ max-width:none; }
+
+/* calendar grid a bit wider/taller so it fills nicely */
+.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; padding:14px }
+.cal-cell{ height:42px; }
+
+@media (max-width: 1000px){ .top-grid{grid-template-columns:1fr} }
+
+/* Card shell */
+.card-flat{
+  background:#fff;
+  border:1px solid #ece7f6;
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(107,26,161,.07);
+  overflow:hidden;
+}
+.card-flat .head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px; background:#f6f0ff; border-bottom:1px solid #ebe2ff;
+  color:#3a0c52; font-weight:700;
+}
+.card-flat .body{ padding:12px 14px }
+
+/* Compact calendar */
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; padding:10px}
+.cal-dow{ text-align:center; font-weight:600; color:#6b1aa1; font-size:.82rem }
+.cal-cell{ height:34px; display:flex; align-items:center; justify-content:center; border-radius:8px; }
+.cal-cell a{
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  border-radius:8px; text-decoration:none; color:#3a0c52; position:relative;
+}
+.cal-cell a:hover{ background:#efe9f9 }
+.cal-cell.selected{ background:#d9c8f0; font-weight:700 }
+.cal-today{ outline:2px solid #6b1aa1; border-radius:6px; padding:1px 4px }
+/* dot for days with habits */
+.cal-cell.has a::after{ content:""; position:absolute; bottom:4px; width:6px; height:6px; border-radius:50%; background:#6b1aa1 }
+
+/* Image card */
+.figure img{ display:block; width:100%; height:auto }
+.figure .cap{ padding:10px 14px; color:#3a0c52; font-weight:600 }
+
+/* Lists row */
+.lists-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px }
+@media (max-width: 900px){ .lists-grid{ grid-template-columns:1fr } }
+
+.section-title{ margin:4px 0 10px; color:#3a0c52; font-weight:700 }
+.badge{ padding:4px 10px; border-radius:999px; font-size:.8rem; border:1px solid #e9ddff }
+.badge.good{ background:#eaf8f2; color:#0d7a5a; border-color:#bfead7 }
+.badge.bad{  background:#fff2f4; color:#9b1641; border-color:#ffd4de }
+
+.list-item{ background:#faf8ff; border:1px solid #efe7ff; border-radius:12px; padding:10px 12px; margin-bottom:8px }
+.list-item .meta{ font-size:.8rem; color:#7a6a8d; margin-top:2px }
+
+/* Buttons (white text, no underline) */
+.btn-white, .btn-white:link, .btn-white:visited{
+  background:#6b1aa1; color:#fff; text-decoration:none; border:none; padding:9px 14px;
+  border-radius:10px; font-weight:700; display:inline-block
+}
+.btn-white.muted{ background:#b694db }
+.btn-white.danger{ background:#b93b5d }
+.btn-white:hover{ filter:brightness(.95) }
+
+/* Inline edit row */
+.inline-edit{ display:flex; gap:8px; align-items:center; margin-top:8px }
+.inline-edit .input{ flex:1; padding:8px 10px; border:1px solid #d9d9ea; border-radius:8px }
+
+/* Footer action (bottom-left) */
+.actions-footer{ margin-top:12px }
+
+
+
+/* ===== Global Dark Theme (applies to all pages) ===== */
+.theme-light .main{background:#f6f7fb;color:#222}
+.theme-dark  .main{background:#0f0d14;color:#e7e5ee}
+
+/* Cards / inputs / notices in dark */
+.theme-dark .card{background:#171320;border-color:#2a2039;box-shadow:none}
+.theme-dark .label{color:#d9c6ff}
+.theme-dark .input{background:#1f1a2a;border:1px solid #3a2e4f;color:#e7e5ee}
+.theme-dark .btn{background:#8c5bd1;color:#fff}
+.theme-dark .btn:hover{filter:brightness(.95)}
+
+.theme-dark .notice.success{background:#143222;color:#b7f4cb;border:1px solid #2e6a4b}
+.theme-dark .notice.error{background:#3a1e25;color:#ffd6d6;border:1px solid #7a2c3a}
+.theme-dark .notice.warn{background:#3a2222;border:1px solid #7d3d46;color:#ffd8d8}
+
+/* Sidebar in dark */
+.theme-dark .sidebar{background:#1a1324;color:#e7e5ee;box-shadow:none;border-right:1px solid #2a2039}
+.theme-dark .menu a{border-color:#3a2e4f}
+.theme-dark .menu a:hover{background:#2a2039}
+
+/* Tables/lists */
+.theme-dark .table th, .theme-dark .table td{border-bottom-color:#2a2039;color:#e7e5ee}
+.theme-dark ul.nice{color:#e7e5ee}
+
+
+.notice{padding:12px 15px;border-radius:8px;font-size:.95rem;margin:10px 0}
+.notice.success{background:#d6ffe0;color:#135c2e;border:1px solid #8be4a8}
+.notice.error{background:#ffe6e6;color:#8b1a1a;border:1px solid #ff8a8a}
+

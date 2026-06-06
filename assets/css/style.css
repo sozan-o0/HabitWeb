@@ -1,0 +1,132 @@
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial; color: #1f2a2e; }
+
+/* ================== HEADER ================== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px;
+  z-index: 20;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.logo {
+  color: #fff; font-weight: 700; letter-spacing: 0.3px; font-size: 1.25rem;
+  text-shadow: 0 1px 10px rgba(0,0,0,.25);
+}
+.nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.nav-link, .nav-btn {
+  color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.45); font-size: 0.95rem;
+  transition: .25s ease; white-space: nowrap;
+}
+.nav-link:hover { background: rgba(255,255,255,.95); color: #4f195d; }
+.nav-link.active { background:#4f195d; }
+.nav-btn { background: #ff9800; border-color: #ff9800; }
+.nav-btn:hover { background: #ffa733; border-color: #ffa733; color:#fff; }
+
+/* ================== HERO ================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto; /* content, start button area */
+  align-items: end;
+  /* Background image from your upload */
+  background-image: url("images/back.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+/* soft gradient overlay for text contrast */
+.hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(18,29,36,0.35) 0%, rgba(18,29,36,0.55) 60%, rgba(18,29,36,0.75) 100%);
+  z-index: 0;
+}
+
+.hero-content {
+  z-index: 1;
+  padding: 120px 24px 0; /* space under fixed header */
+  text-align: center;
+  color: #fff;
+}
+.hero-content h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.15;
+  text-shadow: 0 6px 30px rgba(0,0,0,.3);
+}
+.hero-content p {
+  margin-top: 10px;
+  font-size: clamp(14px, 2.5vw, 18px);
+  opacity: .95;
+}
+
+/* Start button sits near bottom */
+.hero-start {
+  z-index: 1;
+  display: flex; justify-content: center; align-items: center;
+  padding: 28px 16px 64px;   /* bottom spacing above footer edge */
+}
+.start-btn {
+  background: #ff9800; color: #fff; text-decoration: none;
+  padding: 14px 34px; border-radius: 999px; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0,0,0,.25);
+  transition: transform .2s ease, background .2s ease;
+}
+.start-btn:hover { background: #ffa733; transform: translateY(-2px); }
+
+/* ================== ABOUT STRIP ================== */
+.about {
+  background: #f8fbfc;
+  padding: 48px 16px;
+  display: flex; justify-content: center;
+}
+.about-card {
+  background: #fff; border: 1px solid #e8eef0; border-radius: 16px;
+  padding: 24px; max-width: 980px; width: 100%;
+  box-shadow: 0 10px 24px rgba(0,0,0,.04);
+}
+.about-card h2 { color: #0b8d63; margin-bottom: 10px; }
+
+/* ================== FOOTER (same as your previous) ================== */
+footer {
+  background-color: #1a1a1a; color: #fff; padding: 50px 0 20px; width: 100%;
+}
+.footer-container {
+  display: flex; justify-content: space-around; flex-wrap: wrap;
+  max-width: 1200px; margin: auto; gap: 40px; text-align: left; padding: 0 20px;
+}
+.footer-section { flex: 1 1 300px; min-width: 250px; }
+.footer-section h2 { color: #ff9800; margin-bottom: 15px; font-size: 1.2em; }
+.footer-section p, .footer-section a {
+  color: #ccc; line-height: 1.6; text-decoration: none; font-size: 0.95em;
+}
+.footer-section a:hover { color: #fff; }
+.footer-section ul { list-style: none; }
+.footer-section ul li { margin-bottom: 8px; }
+.footer-bottom {
+  text-align: center; margin-top: 30px; border-top: 1px solid #444; padding-top: 10px;
+  font-size: 0.9em; color: #aaa;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 880px) {
+  .nav { gap: 8px; }
+  .nav-link, .nav-btn { padding: 7px 12px; font-size: .9rem; }
+  .hero-content { padding-top: 110px; }
+}
+
+@media (max-width: 560px) {
+  .site-header { padding: 14px 16px; }
+  .logo { font-size: 1.05rem; }
+  .nav { gap: 6px; }
+  .nav-link, .nav-btn { padding: 6px 10px; font-size: .85rem; }
+  .hero-start { padding-bottom: 54px; }
+}
